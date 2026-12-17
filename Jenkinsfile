@@ -63,7 +63,7 @@ pipeline {
                         ( cd declarative && zip -r -1 -q ../declarative.zip . )
                         '''
                     script {
-                        if (env.BRANCH_IS_PRIMARY && infra.isInfra()) {
+                        if (env.BRANCH_IS_PRIMARY && infra.isInfraCiController()) {
                             infra.publishReports(['allAscii.zip', 'declarative.zip'])
                         } else {
                             // On branches and PR or not infra, archive the files
